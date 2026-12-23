@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/book:n(\\d{1,2})", "destination": "/index.html" }
+  ]
+}

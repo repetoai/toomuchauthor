@@ -311,6 +311,7 @@ footer .book{width:150px;height:auto;opacity:.95}
     <input type="range" id="pgRange" min="0" max="1" value="0" aria-label="페이지 이동">
     <button class="ib" id="nextPg" aria-label="다음 페이지">›</button>
     <button class="ib" id="fsBtn" aria-label="전체 화면">⛶</button>
+    <button class="ib" id="linkBtn" aria-label="이 작품 링크 복사" title="링크 복사">🔗</button>
     <button class="btn orange" id="shareBtn">첫 문장 카드 만들기</button>
     <button class="btn ghost" id="nextBtn">다른 편 뽑기</button>
   </div>
@@ -464,9 +465,17 @@ function openStory(i){
   lastFocus=document.activeElement;
   $('#sheetBg').classList.add('on'); document.body.style.overflow='hidden';
   layoutSize(); pages=paginate(s.full, PH); buildBook();
+  syncURL(i);
   $('#sheetClose').focus();
 }
-function closeSheet(){ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); $('#sheetBg').classList.remove('on');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+/* 작품별 주소: /book1 … /book25 (파일로 열었을 땐 #book1) */
+const useHash = location.protocol==='file:';
+function bookURL(i){ return useHash ? `${location.origin}${location.pathname}#book${i+1}` : `${location.origin}/book${i+1}`; }
+function syncURL(i){ try{ history.replaceState(null,'', i==null ? (useHash?location.pathname:'/') : (useHash?`#book${i+1}`:`/book${i+1}`)) }catch(e){} }
+function bookFromURL(){ const m=(location.pathname+location.hash).match(/book(\d{1,2})/); if(!m) return -1; const n=+m[1]; return n>=1&&n<=DATA.stories.length ? n-1 : -1; }
+$('#linkBtn').addEventListener('click',async()=>{ const u=bookURL(cur); try{ await navigator.clipboard.writeText(u); toast('링크를 복사했어요') }catch(e){ prompt('이 주소를 복사하세요', u) } });
+addEventListener('hashchange',()=>{ const i=bookFromURL(); if(i>=0) openStory(i); });
+function closeSheet(){ syncURL(null); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); $('#sheetBg').classList.remove('on');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
 $('#sheetClose').addEventListener('click',closeSheet);
 $('#prevPg').addEventListener('click',()=>pf&&pf.flipPrev());
 $('#nextPg').addEventListener('click',()=>pf&&pf.flipNext());
@@ -531,7 +540,7 @@ $('#dlBtn').addEventListener('click',()=>{
 });
 
 /* guestbook — 구글 시트 연동. API_URL이 비어 있으면 이 브라우저에만 저장됩니다. */
-const API_URL = ''; // ← Apps Script 웹 앱 URL을 여기에 붙여넣으세요 (예: 'https://script.google.com/macros/s/XXXX/exec')
+const API_URL = '/api/cheers'; // Vercel 서버리스 API (api/cheers.js, Upstash Redis)
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc2=esc;
 function renderGuest(list){
@@ -540,7 +549,7 @@ function renderGuest(list){
   el.innerHTML=list.map(g=>`<div class="gitem"><div>${esc2(g.t)}<small>${esc2(g.n||'익명')} · ${esc2(g.d)}</small></div></div>`).join('');
 }
 async function api(params){
-  const u=new URL(API_URL); Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v)); u.searchParams.set('_',Date.now());
+  const u=new URL(API_URL, location.href); Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v)); u.searchParams.set('_',Date.now());
   const r=await fetch(u.toString(),{cache:'no-store'}); if(!r.ok) throw new Error('bad'); return r.json();
 }
 let clapN=0, pendingClaps=0, clapTimer=null;
@@ -572,6 +581,7 @@ $('#gtext').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gsend').click(
 refresh();
 if(API_URL) setInterval(refresh,30000);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+{ const i=bookFromURL(); if(i>=0){ (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>openStory(i),50)); } }
 </script>
 </body>
 </html>

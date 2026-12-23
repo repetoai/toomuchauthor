@@ -72,7 +72,7 @@ button:disabled{opacity:.5;cursor:default}
 </div>
 
 <script>
-const API_URL = ''; // ← index.html 과 같은 Apps Script 웹 앱 URL
+const API_URL = '/api/cheers'; // Vercel 서버리스 API (api/cheers.js, Upstash Redis)
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let key = sessionStorage.getItem('adminKey') || '';
@@ -81,7 +81,7 @@ let filter = 'all';
 
 async function api(params){
   if(!API_URL){ throw new Error('API_URL이 비어 있어요. admin.html 안의 API_URL에 웹 앱 URL을 넣어 주세요.'); }
-  const u = new URL(API_URL); Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v)); u.searchParams.set('_',Date.now());
+  const u = new URL(API_URL, location.href); Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v)); u.searchParams.set('_',Date.now());
   const r = await fetch(u.toString(),{cache:'no-store'}); if(!r.ok) throw new Error('응답 오류'); return r.json();
 }
 function render(){
