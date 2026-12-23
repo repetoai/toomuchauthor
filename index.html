@@ -410,6 +410,7 @@ $('#nextBtn').addEventListener('click',()=>{openStory(pick())});
 
 /* reader — 인디자인 PDF 페이지 이미지 + StPageFlip */
 const PAGES_DIR='pages/';            // 0 = 앞표지, 1~344 = 본문, 345 = 뒤표지
+const PAGES_VER='v2';                // 이미지를 다시 올리면 이 값을 바꿔 캐시를 갱신
 const TOTAL_PAGES=344;
 const ASPECT=1241/838;
 let cur=0, lastFocus=null, pf=null, single=false, PW=320, PH=480, mode='story', pageNums=[], pageEls=[];
@@ -421,7 +422,7 @@ function layoutSize(){
   pw = Math.min(pw, Math.round(ph/ASPECT));
   PW=pw; PH=ph;
 }
-function pageSrc(n){ return `${PAGES_DIR}${n}.webp`; }
+function pageSrc(n){ return `${PAGES_DIR}${n}.webp?${PAGES_VER}`; }
 function makeImgPage(n, cls){
   const d=document.createElement('div'); d.className='page'+(cls?' '+cls:''); if(cls==='cover') d.dataset.density='hard';
   d.innerHTML=`<img class="pg-img" data-src="${pageSrc(n)}" alt="${n>0&&n<=TOTAL_PAGES?n+'쪽':''}" width="838" height="1241">`;
