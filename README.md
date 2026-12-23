@@ -2,7 +2,8 @@
 
 - `index.html` : 사이트 본체 (한 파일, 빌드 없음)
 - `admin.html` : 응원 관리 페이지 (악플 숨기기, 박수 초기화) → `/admin.html`
-- `vercel.json` : `/book1` ~ `/book25` 작품별 주소를 index.html로 연결
+- `pages/` : 인디자인 PDF를 이미지로 만든 책 페이지 (0 = 앞표지, 1~344 = 본문, 345 = 뒤표지). **폴더째 올려야 합니다.**
+- `vercel.json` : `/book1` ~ `/book25`, `/ebook` 주소를 index.html로 연결
 - `api/cheers.js`, `package.json` : 응원·박수 저장 API (Vercel 서버리스 + Upstash Redis). **지우지 마세요.**
 
 ## 업데이트
