@@ -173,12 +173,7 @@ footer .wrap{display:grid;gap:18px}
 footer .big-t{font-family:var(--title);font-weight:900;font-size:clamp(28px,5vw,44px);letter-spacing:-.035em;line-height:1.05}
 footer p{margin:0;color:#b8b0a6;line-height:1.7}
 footer .sub{color:var(--cream);font-weight:700;margin-top:-6px}
-footer .foot-top{display:grid;gap:18px;align-items:end}
-footer .foot-top>div{display:grid;gap:18px}
-footer .foot-cover{justify-self:start;display:grid;gap:10px;justify-items:center;padding:0;color:#b8b0a6;font-weight:700;font-size:13px}
-footer .foot-cover img{width:150px;height:auto;border:3px solid var(--cream);box-shadow:6px 6px 0 var(--orange);transition:transform .15s}
-footer .foot-cover:hover img{transform:translate(-2px,-2px)}
-@media(min-width:720px){footer .foot-top{grid-template-columns:1fr auto;gap:32px}footer .foot-cover{justify-self:end}footer .foot-cover img{width:170px}}
+footer .foot-cover{width:160px;height:auto;border:3px solid var(--cream);box-shadow:6px 6px 0 var(--orange);margin:6px 0 10px}
 footer .school{text-decoration:none;display:flex;align-items:center;gap:12px;font-size:13px;color:#b8b0a6;line-height:1.5}
 footer .school b{color:var(--cream);font-size:15px}
 footer .school .logo{width:52px}
@@ -285,14 +280,10 @@ footer .book{width:150px;height:auto;opacity:.95}
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-    <div>
     <a class="school" href="https://kyongsu-m.goeas.kr/kyongsu-m/main.do" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 144 92" aria-hidden="true"><polygon fill="#E8CF50" points="0,0 143,0 143,91 124,72 124,20 0,20"/><polygon fill="#7EB955" points="71.5,19.5 0,91 29,91 72,48 115,91 143,91"/></svg><span><b>경수중학교</b><br>2026년도 경기공유학교 문화예술학교(지역연계)</span></a>
     <div class="big-t">쓰다보니 작가가 너무 많아</div>
     <p class="sub">경수중학교 학생들이 함께 쓴 이야기 · 웹소설과 희곡 스물다섯 편</p>
-    </div>
-    <button class="foot-cover" type="button" onclick="openBook()" aria-label="책 전체 읽기"><img src="pages/0.webp?v2" alt="쓰다보니 작가가 너무 많아 표지" width="838" height="1241" loading="lazy"><span>책 전체 읽기 ›</span></button>
-    </div>
+    <img class="foot-cover" src="pages/0.webp?v2" alt="쓰다보니 작가가 너무 많아 표지" width="838" height="1241" loading="lazy">
     <div class="colophon">
       <dl>
         <dt>초판 1쇄</dt><dd>2026년 10월 14일 인쇄 · 발행</dd>
